@@ -27,7 +27,8 @@ CLASSES = ("ADI", "LYM", "DEB", "MUC", "MUS", "NORM", "STR", "TUM")
 SEED = 42
 MODEL_NAMES = ("efficientnet_b0", "resnet50", "resnet101", "uni")
 ENHANCERS = ("none", "morph", "morph_single_scale", "morph_no_gate",
-             "prism", "prism_no_local", "prism_no_stats", "prism_no_pool")
+             "prism", "prism_no_local", "prism_no_stats", "prism_no_pool",
+             "strata", "strata_mean")
 # =================================================
 
 
@@ -136,6 +137,9 @@ def build_model(name, project, pretrained=True, weight_override=None, uni_mode="
         from network.prism import EfficientNetPRISM
         variant = "full" if enhancer == "prism" else enhancer.removeprefix("prism_")
         return EfficientNetPRISM(model, variant)
+    if enhancer in ("strata", "strata_mean"):
+        from network.strata import EfficientNetSTRATA
+        return EfficientNetSTRATA(model, adaptive=enhancer == "strata")
     if name == "uni":
         if uni_mode != "finetune":
             from network.frozen_uni import FrozenUNIClassifier

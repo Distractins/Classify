@@ -245,6 +245,8 @@ UNI 若实验采用 lr=3e-4、weight_decay=0.05、5 epochs，可显式指定，�
 确认无需重建子集后可删除 output 中的扫描缓存；outputs/archive 另有备份后可手动删除。必须保留正式子集的三个集合及划分 CSV、需要比较的预训练权重，以及实验的 config/history/best/last。不要跨 Windows/Linux 拷贝虚拟环境。
 # 染色扰动鲁棒性测试（无需重新训练）
 
+分类优先的新实验为 STRATA 跨层融合：`--model efficientnet_b0 --enhancer strata`，等权融合对照为 `--enhancer strata_mean`。二者均保留原始最终特征的分类通路，使用CE联合训练。输出目录分别为 `efficientnet_b0_strata/<run-name>`、`efficientnet_b0_strata_mean/<run-name>`。设计、借鉴来源、假设与局限见 [network/STRATA.md](network/STRATA.md)。染色脚本自动读取 checkpoint 中的结构配置，原始/Macenko/HED测试方式不变；尚不承诺分类或鲁棒性收益。
+
 新增实验性 PRISM 组合：`--model efficientnet_b0 --enhancer prism`，包含形态上下文细化、统计响应校准、组织证据汇聚；消融选项 `prism_no_local`、`prism_no_stats`、`prism_no_pool`。完整结构、来源、局限和实验方案见 [network/PRISM.md](network/PRISM.md)。MORPH 与原始基线继续保留，PRISM 输出到独立的 `efficientnet_b0_prism/<run-name>/`。三个组件不等于已验证的三项创新，效果需实验确认。
 
 当前 CNN 增强模块为 MORPH：`--model efficientnet_b0 --enhancer morph`，见 [network/MORPH.md](network/MORPH.md)。旧 AETHER 源码和命令入口已移除，历史实验结果保留；重现旧实验需要恢复对应历史代码。
